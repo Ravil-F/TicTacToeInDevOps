@@ -1,0 +1,48 @@
+package com.example.tictactoe.web.model;
+
+import com.example.tictactoe.utils.CommonProperties;
+
+import java.util.UUID;
+
+public class WebModel {
+    private UUID id;
+    private int[][] matrix;
+    private String status;
+    private String currentPlayer;
+
+    public WebModel(CommonProperties commonProperties) {
+        this.matrix = new int[commonProperties.getSize()][commonProperties.getSize()];
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public int[][] getMatrix() {
+        return matrix;
+    }
+
+    public void setMatrix(int[][] matrix) {
+        this.matrix = matrix;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getCurrentPlayer() {
+        return currentPlayer;
+    }
+
+    public void setCurrentPlayer(String currentPlayer) {
+        this.currentPlayer = currentPlayer;
+    }
+}

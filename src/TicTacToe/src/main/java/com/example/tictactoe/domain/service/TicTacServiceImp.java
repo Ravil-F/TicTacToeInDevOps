@@ -1,0 +1,111 @@
+package com.example.tictactoe.domain.service;
+
+import com.example.tictactoe.datasource.imp.GameRepository;
+import com.example.tictactoe.domain.algorithm.MinMaxAlgorithm;
+import com.example.tictactoe.domain.enum_type.GameStatus;
+import com.example.tictactoe.domain.enum_type.Player;
+import com.example.tictactoe.domain.imp.GameRules;
+import com.example.tictactoe.domain.imp.TicTacService;
+import com.example.tictactoe.domain.model.Board;
+import com.example.tictactoe.utils.CommonProperties;
+import com.example.tictactoe.domain.model.GameSession;
+
+import java.util.UUID;
+import java.util.List;
+
+public class TicTacServiceImp implements TicTacService{
+    private final GameRepository gameRepository;
+    private final CommonProperties commonProperties;
+    private final GameRules rules;
+    private final MinMaxAlgorithm minMax;
+
+    public TicTacServiceImp(GameRepository gameRepository,
+                            GameRules rules,
+                            MinMaxAlgorithm minMax,
+                            CommonProperties commonProperties) {
+        this.gameRepository = gameRepository;
+        this.commonProperties = commonProperties;
+        this.rules = rules;
+        this.minMax = minMax;
+    }
+
+    @Override
+    public GameSession createGame() {
+        Board board = new Board(commonProperties.getSize());
+        GameSession newGame = new GameSession(board);
+        gameRepository.save(newGame);
+        return newGame;
+    }
+
+    @Override
+    public GameSession getGame(UUID id) {
+        return gameRepository.findById(id).orElseThrow(() -> new RuntimeException("Error: game not found"));
+    }
+
+    @Override
+    public List<GameSession> getAllGames() {
+        return gameRepository.findAll();
+    }
+
+    @Override
+    public GameSession makeMove(UUID id, int x, int y, int value) {
+        GameSession session = gameRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Error: game not found"));
+
+        if (session.getStatus() == GameStatus.IN_PROGRESS &&
+            session.getCurrentPlayer() == Player.X)
+            session = makePlayerMove(session, x, y, value);
+
+        if (session.getStatus() == GameStatus.IN_PROGRESS &&
+            session.getCurrentPlayer() == Player.O) {
+            session = makeComputerMove(session, -value);
+        }
+
+        return gameRepository.save(session);
+    }
+
+    @Override
+    public boolean validatingPlayingField(GameSession session, int x, int y) {
+        if (session.getBoard().takeValue(x, y) == 0)
+            return true;
+        return false;
+    }
+
+    @Override
+    public GameSession makeComputerMove(GameSession session, int computerValue) {
+        int[] bestMove = minMax.findBestMove(session.getBoard(), computerValue);
+
+        if (bestMove != null) {
+            session.getBoard().putValue(bestMove[0], bestMove[1], computerValue);
+
+            if (rules.isWinner(session.getBoard(), computerValue)) {
+                session.setStatus(GameStatus.O_WON);
+            } else if (rules.isDraw(session.getBoard())) {
+                session.setStatus(GameStatus.DRAW);
+            } else {
+                session.setCurrentPlayer(Player.X);
+            }
+        }
+
+        return session;
+    }
+
+    public GameSession makePlayerMove(GameSession session, int x, int y, int value) {
+        if (value != 1)
+            throw new IllegalArgumentException("Error: wrong value");
+
+        if (validatingPlayingField(session, x, y)) {
+            session.getBoard().putValue(x, y, value);
+        } else
+            throw new IllegalArgumentException("Error: cell is not empty");
+
+        if (rules.isDraw(session.getBoard()))
+            session.setStatus(GameStatus.DRAW);
+        else if (rules.isWinner(session.getBoard(), value))
+            session.setStatus(GameStatus.X_WON);
+        else
+            session.setCurrentPlayer(Player.O);
+
+        return session;
+    }
+}
