@@ -21,7 +21,7 @@ public class DsMapperImp implements DsMapper{
             return null;
 
         Board board = new Board(commonProperties.getSize());
-        board.setMatrix(entity.getMatrix());
+//        board.setMatrix(entity.getMatrix());
         GameSession gameSession = new GameSession(entity.getId(), board,
             GameStatus.valueOf(entity.getGameStatus()),
             Player.valueOf(entity.getCurrentPlayer()));
@@ -32,8 +32,8 @@ public class DsMapperImp implements DsMapper{
     @Override
     public GameSessionEntity toEntity(GameSession gameSession) {
         GameSessionEntity entity = new GameSessionEntity();
-        entity.setId(gameSession.getUuid());
-        entity.setMatrix(gameSession.getBoard().getMatrix());
+//        entity.setId(gameSession.getUuid());
+//        entity.setMatrix(gameSession.getBoard().getMatrix());
         entity.setGameStatus(gameSession.getStatus().name());
         entity.setCurrentPlayer(gameSession.getCurrentPlayer().name());
         return entity;

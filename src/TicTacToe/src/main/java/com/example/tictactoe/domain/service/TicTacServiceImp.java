@@ -33,8 +33,7 @@ public class TicTacServiceImp implements TicTacService{
     public GameSession createGame() {
         Board board = new Board(commonProperties.getSize());
         GameSession newGame = new GameSession(board);
-        gameRepository.save(newGame);
-        return newGame;
+        return gameRepository.save(newGame);
     }
 
     @Override

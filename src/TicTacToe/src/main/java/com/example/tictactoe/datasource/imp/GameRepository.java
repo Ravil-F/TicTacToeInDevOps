@@ -6,14 +6,11 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface GameRepository {
-    public GameSession save(GameSession session);
+public interface GameRepository{
+    GameSession save(GameSession session);
+    Optional<GameSession> findById(UUID id);
+    List<GameSession> findAll();
+    boolean existsById(UUID id);
+    void deleteById(UUID id);
 
-    public void deleteById(UUID id);
-
-    public Optional<GameSession> findById(UUID id);
-
-    public boolean existById(UUID id);
-
-    public List<GameSession> findAll();
 }

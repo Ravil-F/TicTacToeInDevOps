@@ -1,10 +1,7 @@
 package com.example.tictactoe.di;
 
-import com.example.tictactoe.datasource.imp.DsMapper;
 import com.example.tictactoe.datasource.imp.GameRepository;
 import com.example.tictactoe.datasource.mapper.DsMapperImp;
-import com.example.tictactoe.datasource.repository.InMemoryGameRepository;
-import com.example.tictactoe.datasource.storage.GameStorage;
 import com.example.tictactoe.domain.imp.TicTacService;
 import com.example.tictactoe.domain.service.TicTacServiceImp;
 import com.example.tictactoe.web.mapper.WebMapperImp;
@@ -60,16 +57,6 @@ public class TicTacConfiguration {
     @Bean
     public DsMapperImp dsMapperImp(CommonProperties commonProperties) {
         return new DsMapperImp(commonProperties);
-    }
-
-    @Bean
-    public GameStorage gameStorage() {
-        return new GameStorage();
-    }
-
-    @Bean
-    public InMemoryGameRepository inMemoryGameRepository(GameStorage storage, DsMapper mapper) {
-        return new InMemoryGameRepository(storage, mapper);
     }
 
     @Bean
