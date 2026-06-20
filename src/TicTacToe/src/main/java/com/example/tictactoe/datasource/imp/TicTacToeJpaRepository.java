@@ -5,5 +5,5 @@ import org.springframework.data.repository.CrudRepository;
 
 import java.util.UUID;
 
-public interface JpaRepository extends CrudRepository<GameSessionEntity, UUID> {
+public interface TicTacToeJpaRepository extends CrudRepository<GameSessionEntity, UUID> {
 }
