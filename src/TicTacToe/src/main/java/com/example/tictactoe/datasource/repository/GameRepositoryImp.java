@@ -6,10 +6,7 @@ import com.example.tictactoe.datasource.imp.TicTacToeJpaRepository;
 import com.example.tictactoe.datasource.model.GameSessionEntity;
 import com.example.tictactoe.domain.model.GameSession;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class GameRepositoryImp implements GameRepository {
@@ -25,6 +22,10 @@ public class GameRepositoryImp implements GameRepository {
     @Override
     public GameSession save(GameSession session) {
         GameSessionEntity entity = mapper.toEntity(session);
+
+        if(!ticTacToeJpaRepository.existsById(entity.getId()))
+            entity.setId(null);
+
         GameSessionEntity entitySave = ticTacToeJpaRepository.save(entity);
         return mapper.toDomain(entitySave);
     }

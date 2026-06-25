@@ -56,8 +56,10 @@ public class DsMapperImp implements DsMapper{
 
     @Override
     public GameSessionEntity toEntity(GameSession gameSession) {
-        GameSessionEntity entity = new GameSessionEntity();
         String string_matrix = matrixToString(gameSession.getBoard().getMatrix());
+
+        GameSessionEntity entity = new GameSessionEntity();
+        entity.setId(gameSession.getUuid());
         entity.setMatrixJson(string_matrix);
         entity.setGameStatus(gameSession.getStatus().name());
         entity.setCurrentPlayer(gameSession.getCurrentPlayer().name());
