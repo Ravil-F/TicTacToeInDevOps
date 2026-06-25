@@ -11,13 +11,15 @@ public class GameSessionEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
-//    private int[][] matrix;
 
     @Column(name="game_status", nullable = false)
     private String gameStatus;
 
     @Column(name="current_player", nullable = false)
     private String currentPlayer;
+
+    @Column(name="matrix_json", columnDefinition = ="TEXT")
+    private String matrixJson;
 
     public GameSessionEntity() {
     }
@@ -30,13 +32,13 @@ public class GameSessionEntity {
         this.id = id;
     }
 
-//    public int[][] getMatrix() {
-//        return matrix;
-//    }
-//
-//    public void setMatrix(int[][] matrix) {
-//        this.matrix = matrix;
-//    }
+    public String getMatrixJson() {
+        return matrixJson;
+    }
+
+    public void setMatrixJson(String matrixJson) {
+        this.matrixJson = matrixJson;
+    }
 
     public String getGameStatus() {
         return gameStatus;
