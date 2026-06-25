@@ -18,7 +18,7 @@ public class GameSessionEntity {
     @Column(name="current_player", nullable = false)
     private String currentPlayer;
 
-    @Column(name="matrix_json", columnDefinition = ="TEXT")
+    @Column(name="matrix_json", columnDefinition="TEXT")
     private String matrixJson;
 
     public GameSessionEntity() {

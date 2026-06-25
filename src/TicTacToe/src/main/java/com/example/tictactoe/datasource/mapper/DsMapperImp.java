@@ -7,21 +7,46 @@ import com.example.tictactoe.domain.enum_type.Player;
 import com.example.tictactoe.domain.model.Board;
 import com.example.tictactoe.domain.model.GameSession;
 import com.example.tictactoe.utils.CommonProperties;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class DsMapperImp implements DsMapper{
     private final CommonProperties commonProperties;
+    private ObjectMapper objectMapper;
 
     public DsMapperImp(CommonProperties commonProperties) {
         this.commonProperties = commonProperties;
+        this.objectMapper = new ObjectMapper();
     }
 
+
+    //for job with Json file
+    private int[][] stringToMatrix(String json){
+        try {
+            return objectMapper.readValue(json, int[][].class);
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException("Failed to parse JSON to matrix", e);
+        }
+    }
+
+    private String matrixToString(int[][] matrix){
+        try{
+            return objectMapper.writeValueAsString(matrix);
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException("Failed to parse matrix to JSON", e);
+        }
+    }
+
+    //Main method
     @Override
     public GameSession toDomain(GameSessionEntity entity) {
         if (entity == null)
             return null;
 
         Board board = new Board(commonProperties.getSize());
-//        board.setMatrix(entity.getMatrix());
+        int[][] tmp_matrix = stringToMatrix(entity.getMatrixJson());
+        board.setMatrix(tmp_matrix);
+
         GameSession gameSession = new GameSession(entity.getId(), board,
             GameStatus.valueOf(entity.getGameStatus()),
             Player.valueOf(entity.getCurrentPlayer()));
@@ -32,8 +57,8 @@ public class DsMapperImp implements DsMapper{
     @Override
     public GameSessionEntity toEntity(GameSession gameSession) {
         GameSessionEntity entity = new GameSessionEntity();
-//        entity.setId(gameSession.getUuid());
-//        entity.setMatrix(gameSession.getBoard().getMatrix());
+        String string_matrix = matrixToString(gameSession.getBoard().getMatrix());
+        entity.setMatrixJson(string_matrix);
         entity.setGameStatus(gameSession.getStatus().name());
         entity.setCurrentPlayer(gameSession.getCurrentPlayer().name());
         return entity;
