@@ -69,8 +69,8 @@ public class TicTacConfiguration {
     }
 
     @Bean
-    public GameRepository gameRepository(GameSessionJpaRepository ticTacToeJpaRepository, GameSessionMapper mapper){
-        return new GameRepositoryImp(ticTacToeJpaRepository, mapper);
+    public GameRepository gameRepository(GameSessionJpaRepository gameSessionJpaRepository, GameSessionMapper mapper){
+        return new GameRepositoryImp(gameSessionJpaRepository, mapper);
     }
 
     @Bean
