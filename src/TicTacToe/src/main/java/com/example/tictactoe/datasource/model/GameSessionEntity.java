@@ -9,7 +9,6 @@ import java.util.UUID;
 public class GameSessionEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     @Column(name="game_status", nullable = false)

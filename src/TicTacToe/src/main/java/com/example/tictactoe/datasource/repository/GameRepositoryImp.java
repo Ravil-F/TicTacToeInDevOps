@@ -22,10 +22,6 @@ public class GameRepositoryImp implements GameRepository {
     @Override
     public GameSession save(GameSession session) {
         GameSessionEntity entity = mapper.toEntity(session);
-
-        if(!ticTacToeJpaRepository.existsById(entity.getId()))
-            entity.setId(null);
-
         GameSessionEntity entitySave = ticTacToeJpaRepository.save(entity);
         return mapper.toDomain(entitySave);
     }
