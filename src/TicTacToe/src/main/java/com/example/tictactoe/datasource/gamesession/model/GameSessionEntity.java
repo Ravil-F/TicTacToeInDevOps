@@ -1,4 +1,4 @@
-package com.example.tictactoe.datasource.model;
+package com.example.tictactoe.datasource.gamesession.model;
 
 import jakarta.persistence.*;
 

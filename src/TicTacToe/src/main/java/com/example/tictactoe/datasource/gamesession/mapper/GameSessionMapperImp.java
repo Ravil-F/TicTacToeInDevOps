@@ -1,7 +1,7 @@
-package com.example.tictactoe.datasource.mapper;
+package com.example.tictactoe.datasource.gamesession.mapper;
 
-import com.example.tictactoe.datasource.imp.DsMapper;
-import com.example.tictactoe.datasource.model.GameSessionEntity;
+import com.example.tictactoe.datasource.gamesession.imp.GameSessionMapper;
+import com.example.tictactoe.datasource.gamesession.model.GameSessionEntity;
 import com.example.tictactoe.domain.enum_type.GameStatus;
 import com.example.tictactoe.domain.enum_type.Player;
 import com.example.tictactoe.domain.model.Board;
@@ -10,11 +10,11 @@ import com.example.tictactoe.utils.CommonProperties;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-public class DsMapperImp implements DsMapper{
+public class GameSessionMapperImp implements GameSessionMapper {
     private final CommonProperties commonProperties;
     private ObjectMapper objectMapper;
 
-    public DsMapperImp(CommonProperties commonProperties) {
+    public GameSessionMapperImp(CommonProperties commonProperties) {
         this.commonProperties = commonProperties;
         this.objectMapper = new ObjectMapper();
     }

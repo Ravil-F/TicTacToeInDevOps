@@ -1,6 +1,6 @@
 package com.example.tictactoe.domain.service;
 
-import com.example.tictactoe.datasource.imp.GameRepository;
+import com.example.tictactoe.datasource.gamesession.imp.GameRepository;
 import com.example.tictactoe.domain.algorithm.MinMaxAlgorithm;
 import com.example.tictactoe.domain.enum_type.GameStatus;
 import com.example.tictactoe.domain.enum_type.Player;

@@ -1,10 +1,10 @@
 package com.example.tictactoe.di;
 
-import com.example.tictactoe.datasource.imp.DsMapper;
-import com.example.tictactoe.datasource.imp.GameRepository;
-import com.example.tictactoe.datasource.imp.TicTacToeJpaRepository;
-import com.example.tictactoe.datasource.mapper.DsMapperImp;
-import com.example.tictactoe.datasource.repository.GameRepositoryImp;
+import com.example.tictactoe.datasource.gamesession.imp.GameSessionMapper;
+import com.example.tictactoe.datasource.gamesession.imp.GameRepository;
+import com.example.tictactoe.datasource.gamesession.imp.GameSessionJpaRepository;
+import com.example.tictactoe.datasource.gamesession.mapper.GameSessionMapperImp;
+import com.example.tictactoe.datasource.gamesession.repository.GameRepositoryImp;
 import com.example.tictactoe.domain.imp.TicTacService;
 import com.example.tictactoe.domain.service.TicTacServiceImp;
 import com.example.tictactoe.web.mapper.WebMapperImp;
@@ -46,6 +46,12 @@ public class TicTacConfiguration {
         return new GameSession(board);
     }
 
+//    @Bean
+//    @Scope("prototype")
+//    public User user(String login, String password){
+//        return new User(login, password);
+//    }
+
     @Bean
     @Scope("prototype")
     public WebModel webModel(CommonProperties commonProperties) {
@@ -58,12 +64,12 @@ public class TicTacConfiguration {
     }
 
     @Bean
-    public DsMapper dsMapperImp(CommonProperties commonProperties) {
-        return new DsMapperImp(commonProperties);
+    public GameSessionMapper dsMapperImp(CommonProperties commonProperties) {
+        return new GameSessionMapperImp(commonProperties);
     }
 
     @Bean
-    public GameRepository gameRepository(TicTacToeJpaRepository ticTacToeJpaRepository, DsMapper mapper){
+    public GameRepository gameRepository(GameSessionJpaRepository ticTacToeJpaRepository, GameSessionMapper mapper){
         return new GameRepositoryImp(ticTacToeJpaRepository, mapper);
     }
 
