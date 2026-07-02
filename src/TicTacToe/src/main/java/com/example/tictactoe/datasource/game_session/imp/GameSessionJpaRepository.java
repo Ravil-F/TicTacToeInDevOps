@@ -1,6 +1,6 @@
-package com.example.tictactoe.datasource.gamesession.imp;
+package com.example.tictactoe.datasource.game_session.imp;
 
-import com.example.tictactoe.datasource.gamesession.model.GameSessionEntity;
+import com.example.tictactoe.datasource.game_session.model.GameSessionEntity;
 import org.springframework.data.repository.CrudRepository;
 
 import java.util.UUID;

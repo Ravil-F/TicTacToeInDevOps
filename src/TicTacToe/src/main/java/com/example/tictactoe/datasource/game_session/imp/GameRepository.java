@@ -1,4 +1,4 @@
-package com.example.tictactoe.datasource.gamesession.imp;
+package com.example.tictactoe.datasource.game_session.imp;
 
 import com.example.tictactoe.domain.model.GameSession;
 

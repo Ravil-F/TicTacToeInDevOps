@@ -1,7 +1,7 @@
-package com.example.tictactoe.datasource.gamesession.mapper;
+package com.example.tictactoe.datasource.game_session.mapper;
 
-import com.example.tictactoe.datasource.gamesession.imp.GameSessionMapper;
-import com.example.tictactoe.datasource.gamesession.model.GameSessionEntity;
+import com.example.tictactoe.datasource.game_session.imp.GameSessionMapper;
+import com.example.tictactoe.datasource.game_session.model.GameSessionEntity;
 import com.example.tictactoe.domain.enum_type.GameStatus;
 import com.example.tictactoe.domain.enum_type.Player;
 import com.example.tictactoe.domain.model.Board;

@@ -1,9 +1,9 @@
-package com.example.tictactoe.datasource.gamesession.repository;
+package com.example.tictactoe.datasource.game_session.repository;
 
-import com.example.tictactoe.datasource.gamesession.imp.GameSessionMapper;
-import com.example.tictactoe.datasource.gamesession.imp.GameRepository;
-import com.example.tictactoe.datasource.gamesession.imp.GameSessionJpaRepository;
-import com.example.tictactoe.datasource.gamesession.model.GameSessionEntity;
+import com.example.tictactoe.datasource.game_session.imp.GameSessionMapper;
+import com.example.tictactoe.datasource.game_session.imp.GameRepository;
+import com.example.tictactoe.datasource.game_session.imp.GameSessionJpaRepository;
+import com.example.tictactoe.datasource.game_session.model.GameSessionEntity;
 import com.example.tictactoe.domain.model.GameSession;
 
 import java.util.*;

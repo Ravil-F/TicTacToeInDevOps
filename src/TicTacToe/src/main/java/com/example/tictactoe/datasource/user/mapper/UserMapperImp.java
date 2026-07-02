@@ -6,6 +6,9 @@ import com.example.tictactoe.domain.model.User;
 
 public class UserMapperImp implements UserMapper {
 
+    public UserMapperImp() {
+    }
+
     @Override
     public User toDomain(UserEntity userEntity) {
         if(userEntity == null) return null;

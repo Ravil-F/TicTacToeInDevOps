@@ -5,7 +5,7 @@ import com.example.tictactoe.domain.model.GameSession;
 import java.util.List;
 import java.util.UUID;
 
-public interface TicTacService {
+public interface GameSessionService {
     public GameSession createGame();
 
     public GameSession getGame(UUID id);

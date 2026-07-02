@@ -1,6 +1,8 @@
 package com.example.tictactoe.web.controller;
 
 
+import com.example.tictactoe.datasource.user.imp.UserRepository;
+import com.example.tictactoe.domain.model.User;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
@@ -10,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import com.example.tictactoe.web.imp.WebMapper;
 import com.example.tictactoe.web.model.MoveRequest;
 import com.example.tictactoe.web.model.WebModel;
-import com.example.tictactoe.domain.imp.TicTacService;
+import com.example.tictactoe.domain.imp.GameSessionService;
 import com.example.tictactoe.domain.model.GameSession;
 
 import java.util.List;
@@ -19,12 +21,15 @@ import java.util.stream.Collectors;
 
 @RestController
 public class WebController {
-    private final TicTacService service;
+    private final GameSessionService service;
     private WebMapper webMapper;
 
-    public WebController(TicTacService service, WebMapper web) {
+    private final UserRepository userRepository;
+
+    public WebController(GameSessionService service, WebMapper web, UserRepository user) {
         this.service = service;
         this.webMapper = web;
+        this.userRepository = user;
     }
 
     @GetMapping("/tictactoe/{id}")
@@ -52,5 +57,11 @@ public class WebController {
             request.getY(),
             request.getValue());
         return webMapper.toWeb(session);
+    }
+
+    //Для пользователя
+    @PostMapping("/tictactoe/user")
+    public User createUser(@RequestBody User user){
+        return userRepository.save(user);
     }
 }

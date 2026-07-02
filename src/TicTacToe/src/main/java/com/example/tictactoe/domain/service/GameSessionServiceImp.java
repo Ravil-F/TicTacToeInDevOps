@@ -1,11 +1,11 @@
 package com.example.tictactoe.domain.service;
 
-import com.example.tictactoe.datasource.gamesession.imp.GameRepository;
+import com.example.tictactoe.datasource.game_session.imp.GameRepository;
 import com.example.tictactoe.domain.algorithm.MinMaxAlgorithm;
 import com.example.tictactoe.domain.enum_type.GameStatus;
 import com.example.tictactoe.domain.enum_type.Player;
 import com.example.tictactoe.domain.imp.GameRules;
-import com.example.tictactoe.domain.imp.TicTacService;
+import com.example.tictactoe.domain.imp.GameSessionService;
 import com.example.tictactoe.domain.model.Board;
 import com.example.tictactoe.utils.CommonProperties;
 import com.example.tictactoe.domain.model.GameSession;
@@ -13,16 +13,16 @@ import com.example.tictactoe.domain.model.GameSession;
 import java.util.UUID;
 import java.util.List;
 
-public class TicTacServiceImp implements TicTacService{
+public class GameSessionServiceImp implements GameSessionService {
     private final GameRepository gameRepository;
     private final CommonProperties commonProperties;
     private final GameRules rules;
     private final MinMaxAlgorithm minMax;
 
-    public TicTacServiceImp(GameRepository gameRepository,
-                            GameRules rules,
-                            MinMaxAlgorithm minMax,
-                            CommonProperties commonProperties) {
+    public GameSessionServiceImp(GameRepository gameRepository,
+                                 GameRules rules,
+                                 MinMaxAlgorithm minMax,
+                                 CommonProperties commonProperties) {
         this.gameRepository = gameRepository;
         this.commonProperties = commonProperties;
         this.rules = rules;
