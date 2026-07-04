@@ -15,7 +15,7 @@ public class AuthController {
 
         if(authServive.registration(res.getUsername(), res.getPassword()));
             res.put("message", "User registered successfully");
-        else  res.put("message", "User already exists");
+        else  res.put("message", "пше ");
 
         return res;
     }
