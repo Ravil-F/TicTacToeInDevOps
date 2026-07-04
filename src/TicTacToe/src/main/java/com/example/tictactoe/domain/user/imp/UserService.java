@@ -1,4 +1,4 @@
-package com.example.tictactoe.domain.imp;
+package com.example.tictactoe.domain.user.imp;
 
 import com.example.tictactoe.domain.model.User;
 
