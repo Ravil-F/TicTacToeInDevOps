@@ -4,6 +4,9 @@ public class SingUpRequest {
     private String login;
     private String password;
 
+    public SingUpRequest() {
+    }
+
     public SingUpRequest(String login, String password) {
         this.login = login;
         this.password = password;
