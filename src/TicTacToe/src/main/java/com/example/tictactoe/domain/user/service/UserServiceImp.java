@@ -1,8 +1,9 @@
-package com.example.tictactoe.domain.service;
+package com.example.tictactoe.domain.user.service;
 
 import com.example.tictactoe.datasource.user.imp.UserRepository;
-import com.example.tictactoe.domain.imp.UserService;
-import com.example.tictactoe.domain.model.User;
+import com.example.tictactoe.domain.user.imp.UserService;
+import com.example.tictactoe.domain.user.model.User;
+
 
 import java.util.Optional;
 

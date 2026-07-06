@@ -1,4 +1,4 @@
-package com.example.tictactoe.web.model;
+package com.example.tictactoe.web.user.model;
 
 public class SingUpRequest {
     private String login;

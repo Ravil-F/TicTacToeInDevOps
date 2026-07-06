@@ -1,4 +1,4 @@
-package com.example.tictactoe.domain.model;
+package com.example.tictactoe.domain.user.model;
 
 import java.util.UUID;
 

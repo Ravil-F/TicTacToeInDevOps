@@ -1,19 +1,27 @@
-package com.example.tictactoe.web.model;
+package com.example.tictactoe.web.user.controller;
+
+import com.example.tictactoe.domain.user.imp.AuthService;
+import com.example.tictactoe.web.user.model.SingUpRequest;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
 @RestController
-@RestMapping("/auth")
+@RequestMapping("/auth")
 public class AuthController {
-    private String AuthService authService;
+    private AuthService authService;
 
-    public AuthController(String authService) {
-        AuthService = authService;
+    public AuthController(AuthService authService) {
+        this.authService = authService;
     }
 
     @GetMapping("register")
     public Map<String, String> register(@RequestBody SingUpRequest request) {
         Map<String, String> res = new HashMap<>();
 
-        if(authServive.registration(res.getUsername(), res.getPassword()));
+        if(authService.registration(request))
             res.put("message", "User registered successfully");
         else  res.put("message", "пше ");
 
