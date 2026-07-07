@@ -23,13 +23,13 @@ public class AuthController {
 
         if(authService.registration(request))
             res.put("message", "User registered successfully");
-        else  res.put("message", "пше ");
+        else  res.put("message", "User already exists");
 
         return res;
     }
 
     @PostMapping("/login")
-    public Map<String, String> login(@RequestHeader String authRequest) {
+    public Map<String, String> login(@RequestHeader("Authorization") String authRequest) {
         UUID id = authService.credential(authRequest);
         Map<String, String> res = new HashMap<>();
 
