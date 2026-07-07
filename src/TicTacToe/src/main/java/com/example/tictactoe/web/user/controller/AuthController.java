@@ -1,20 +1,24 @@
 package com.example.tictactoe.web.user.controller;
 
 import com.example.tictactoe.domain.user.imp.AuthService;
+import com.example.tictactoe.domain.user.model.User;
+import com.example.tictactoe.web.user.imp.WebUserMapper;
 import com.example.tictactoe.web.user.model.SingUpRequest;
+import com.example.tictactoe.web.user.model.WebUserModel;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.UUID;
 
 @RestController
 @RequestMapping("/tictactoe/auth")
 public class AuthController {
-    private AuthService authService;
+    private final AuthService authService;
+    private final WebUserMapper mapper;
 
-    public AuthController(AuthService authService) {
+    public AuthController(AuthService authService, WebUserMapper mapper) {
         this.authService = authService;
+        this.mapper = mapper;
     }
 
     @PostMapping("/register")
@@ -29,18 +33,11 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public Map<String, String> login(@RequestHeader("Authorization") String authRequest) {
-        UUID id = authService.credential(authRequest);
-        Map<String, String> res = new HashMap<>();
-
-        if(id != null) {
-            res.put("id", id.toString());
-            res.put("message", "User logged in successfully");
+    public WebUserModel login(@RequestHeader("Authorization") String authRequest) {
+        User user = authService.credential(authRequest);
+        if (user == null) {
+            throw new IllegalArgumentException("Error: Invalid credentials");
         }
-        else {
-            res.put("message", "Invalid username or password");
-        }
-
-        return res;
+        return mapper.toWeb(user);
     }
 }

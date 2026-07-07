@@ -7,6 +7,5 @@ import com.example.tictactoe.web.game_session.model.WebGameSessionModel;
 
 public interface WebGameSessionMapper {
     public WebGameSessionModel toWeb(GameSession gameSession);
-
     public Board toDomain(WebGameSessionModel webModel);
 }

@@ -8,7 +8,6 @@ import com.example.tictactoe.web.user.model.SingUpRequest;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.Optional;
-import java.util.UUID;
 
 public class AuthServiceImp implements AuthService {
     private final UserService userService;
@@ -28,7 +27,7 @@ public class AuthServiceImp implements AuthService {
     }
 
     @Override
-    public UUID credential(String credential) {
+    public User credential(String credential) {
         if (credential == null || !credential.startsWith("Basic ")) {
             return null;
         }
@@ -53,7 +52,7 @@ public class AuthServiceImp implements AuthService {
             if (!userService.checkPassword(user, password))
                 return null;
 
-            return user.getId();
+            return user;
         } catch (RuntimeException e) {
             throw new RuntimeException("Authorization error");
         }
