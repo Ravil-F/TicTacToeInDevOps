@@ -16,8 +16,8 @@ import com.example.tictactoe.domain.user.imp.AuthService;
 import com.example.tictactoe.domain.user.imp.UserService;
 import com.example.tictactoe.domain.user.service.AuthServiceImp;
 import com.example.tictactoe.domain.user.service.UserServiceImp;
-import com.example.tictactoe.web.game_session.mapper.WebMapperImp;
-import com.example.tictactoe.web.game_session.model.WebModel;
+import com.example.tictactoe.web.game_session.mapper.WebGameSessionMapperImp;
+import com.example.tictactoe.web.game_session.model.WebGameSessionModel;
 import com.example.tictactoe.utils.CommonProperties;
 import com.example.tictactoe.domain.algorithm.MinMaxAlgorithm;
 import com.example.tictactoe.domain.game_session.imp.GameRules;
@@ -57,13 +57,13 @@ public class TicTacConfiguration {
 
     @Bean
     @Scope("prototype")
-    public WebModel webModel(CommonProperties commonProperties) {
-        return new WebModel(commonProperties);
+    public WebGameSessionModel webModel(CommonProperties commonProperties) {
+        return new WebGameSessionModel(commonProperties);
     }
 
     @Bean
-    public WebMapperImp webMapperImp(CommonProperties commonProperties) {
-        return new WebMapperImp(commonProperties);
+    public WebGameSessionMapperImp webMapperImp(CommonProperties commonProperties) {
+        return new WebGameSessionMapperImp(commonProperties);
     }
 
     @Bean

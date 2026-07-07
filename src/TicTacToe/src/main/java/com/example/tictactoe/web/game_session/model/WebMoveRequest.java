@@ -1,11 +1,11 @@
 package com.example.tictactoe.web.game_session.model;
 
-public class MoveRequest {
+public class WebMoveRequest {
     private int x;
     private int y;
     private int value;
 
-    public MoveRequest() {
+    public WebMoveRequest() {
 
     }
 

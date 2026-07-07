@@ -4,13 +4,13 @@ import com.example.tictactoe.utils.CommonProperties;
 
 import java.util.UUID;
 
-public class WebModel {
+public class WebGameSessionModel {
     private UUID id;
     private int[][] matrix;
     private String status;
     private String currentPlayer;
 
-    public WebModel(CommonProperties commonProperties) {
+    public WebGameSessionModel(CommonProperties commonProperties) {
         this.matrix = new int[commonProperties.getSize()][commonProperties.getSize()];
     }
 

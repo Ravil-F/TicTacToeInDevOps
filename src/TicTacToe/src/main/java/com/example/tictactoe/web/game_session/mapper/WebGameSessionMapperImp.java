@@ -3,22 +3,22 @@ package com.example.tictactoe.web.game_session.mapper;
 import com.example.tictactoe.domain.game_session.model.Board;
 import com.example.tictactoe.domain.game_session.model.GameSession;
 import com.example.tictactoe.utils.CommonProperties;
-import com.example.tictactoe.web.game_session.imp.WebMapper;
-import com.example.tictactoe.web.game_session.model.WebModel;
+import com.example.tictactoe.web.game_session.imp.WebGameSessionMapper;
+import com.example.tictactoe.web.game_session.model.WebGameSessionModel;
 
-public class WebMapperImp implements WebMapper {
+public class WebGameSessionMapperImp implements WebGameSessionMapper {
     private final CommonProperties commonProperties;
 
-    public WebMapperImp(CommonProperties commonProperties) {
+    public WebGameSessionMapperImp(CommonProperties commonProperties) {
         this.commonProperties = commonProperties;
     }
 
     @Override
-    public WebModel toWeb(GameSession gameSession) {
+    public WebGameSessionModel toWeb(GameSession gameSession) {
         if (gameSession == null)
             return null;
 
-        WebModel newWebModel = new WebModel(commonProperties);
+        WebGameSessionModel newWebModel = new WebGameSessionModel(commonProperties);
         newWebModel.setId(gameSession.getUuid());
         newWebModel.setMatrix(gameSession.getBoard().getMatrix());
         newWebModel.setCurrentPlayer(gameSession.getCurrentPlayer().name());
@@ -27,7 +27,7 @@ public class WebMapperImp implements WebMapper {
     }
 
     @Override
-    public Board toDomain(WebModel webModel) {
+    public Board toDomain(WebGameSessionModel webModel) {
         if (webModel == null)
             return null;
 
