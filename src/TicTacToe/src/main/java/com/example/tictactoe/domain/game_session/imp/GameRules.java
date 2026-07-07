@@ -1,6 +1,6 @@
-package com.example.tictactoe.domain.imp;
+package com.example.tictactoe.domain.game_session.imp;
 
-import com.example.tictactoe.domain.model.Board;
+import com.example.tictactoe.domain.game_session.model.Board;
 
 public interface GameRules {
     public boolean isWinner(Board board, int value);

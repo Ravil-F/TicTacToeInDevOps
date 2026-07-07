@@ -2,7 +2,7 @@ package com.example.tictactoe.datasource.user.mapper;
 
 import com.example.tictactoe.datasource.user.imp.UserMapper;
 import com.example.tictactoe.datasource.user.model.UserEntity;
-import com.example.tictactoe.domain.model.User;
+import com.example.tictactoe.domain.user.model.User;
 
 public class UserMapperImp implements UserMapper {
 

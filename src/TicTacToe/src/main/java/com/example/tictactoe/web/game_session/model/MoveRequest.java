@@ -1,4 +1,4 @@
-package com.example.tictactoe.web.model;
+package com.example.tictactoe.web.game_session.model;
 
 public class MoveRequest {
     private int x;

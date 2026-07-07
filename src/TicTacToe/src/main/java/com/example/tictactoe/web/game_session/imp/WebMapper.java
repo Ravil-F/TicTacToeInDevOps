@@ -1,8 +1,9 @@
-package com.example.tictactoe.web.imp;
+package com.example.tictactoe.web.game_session.imp;
 
-import com.example.tictactoe.domain.model.Board;
-import com.example.tictactoe.domain.model.GameSession;
-import com.example.tictactoe.web.model.WebModel;
+
+import com.example.tictactoe.domain.game_session.model.Board;
+import com.example.tictactoe.domain.game_session.model.GameSession;
+import com.example.tictactoe.web.game_session.model.WebModel;
 
 public interface WebMapper {
     public WebModel toWeb(GameSession gameSession);

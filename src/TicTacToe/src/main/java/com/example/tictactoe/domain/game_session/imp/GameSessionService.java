@@ -1,6 +1,6 @@
-package com.example.tictactoe.domain.imp;
+package com.example.tictactoe.domain.game_session.imp;
 
-import com.example.tictactoe.domain.model.GameSession;
+import com.example.tictactoe.domain.game_session.model.GameSession;
 
 import java.util.List;
 import java.util.UUID;

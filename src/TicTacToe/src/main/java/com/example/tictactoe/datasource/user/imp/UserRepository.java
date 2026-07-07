@@ -1,6 +1,6 @@
 package com.example.tictactoe.datasource.user.imp;
 
-import com.example.tictactoe.domain.model.User;
+import com.example.tictactoe.domain.user.model.User;
 
 import java.util.Optional;
 import java.util.UUID;

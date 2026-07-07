@@ -4,7 +4,7 @@ import com.example.tictactoe.datasource.user.imp.UserJpaRepository;
 import com.example.tictactoe.datasource.user.imp.UserMapper;
 import com.example.tictactoe.datasource.user.imp.UserRepository;
 import com.example.tictactoe.datasource.user.model.UserEntity;
-import com.example.tictactoe.domain.model.User;
+import com.example.tictactoe.domain.user.model.User;
 
 import java.util.Optional;
 import java.util.UUID;

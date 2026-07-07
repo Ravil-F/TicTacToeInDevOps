@@ -1,10 +1,10 @@
-package com.example.tictactoe.web.mapper;
+package com.example.tictactoe.web.game_session.mapper;
 
-import com.example.tictactoe.domain.model.Board;
-import com.example.tictactoe.domain.model.GameSession;
+import com.example.tictactoe.domain.game_session.model.Board;
+import com.example.tictactoe.domain.game_session.model.GameSession;
 import com.example.tictactoe.utils.CommonProperties;
-import com.example.tictactoe.web.imp.WebMapper;
-import com.example.tictactoe.web.model.WebModel;
+import com.example.tictactoe.web.game_session.imp.WebMapper;
+import com.example.tictactoe.web.game_session.model.WebModel;
 
 public class WebMapperImp implements WebMapper {
     private final CommonProperties commonProperties;

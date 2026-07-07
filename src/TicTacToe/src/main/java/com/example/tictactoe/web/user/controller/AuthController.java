@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/auth")
+@RequestMapping("/tictactoe/auth")
 public class AuthController {
     private AuthService authService;
 
@@ -17,7 +17,7 @@ public class AuthController {
         this.authService = authService;
     }
 
-    @GetMapping("register")
+    @PostMapping("/register")
     public Map<String, String> register(@RequestBody SingUpRequest request) {
         Map<String, String> res = new HashMap<>();
 
@@ -30,7 +30,7 @@ public class AuthController {
 
     @PostMapping("/login")
     public Map<String, String> login(@RequestHeader String authRequest) {
-        UUID id = authService.login(authRequest);
+        UUID id = authService.credential(authRequest);
         Map<String, String> res = new HashMap<>();
 
         if(id != null) {
@@ -42,6 +42,5 @@ public class AuthController {
         }
 
         return res;
-
     }
 }

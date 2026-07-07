@@ -1,6 +1,6 @@
-package com.example.tictactoe.domain.model;
+package com.example.tictactoe.domain.game_session.model;
 
-import com.example.tictactoe.domain.imp.GameRules;
+import com.example.tictactoe.domain.game_session.imp.GameRules;
 
 final public class TicTacRulesImp implements GameRules {
     public TicTacRulesImp() {

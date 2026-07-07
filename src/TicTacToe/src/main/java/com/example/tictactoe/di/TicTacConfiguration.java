@@ -10,18 +10,20 @@ import com.example.tictactoe.datasource.user.imp.UserMapper;
 import com.example.tictactoe.datasource.user.imp.UserRepository;
 import com.example.tictactoe.datasource.user.mapper.UserMapperImp;
 import com.example.tictactoe.datasource.user.repository.UserRepositoryImp;
-import com.example.tictactoe.domain.imp.GameSessionService;
-import com.example.tictactoe.domain.service.GameSessionServiceImp;
-import com.example.tictactoe.domain.service.UserServiceImp;
+import com.example.tictactoe.domain.game_session.imp.GameSessionService;
+import com.example.tictactoe.domain.game_session.service.GameSessionServiceImp;
+import com.example.tictactoe.domain.user.imp.AuthService;
 import com.example.tictactoe.domain.user.imp.UserService;
-import com.example.tictactoe.web.mapper.WebMapperImp;
-import com.example.tictactoe.web.model.WebModel;
+import com.example.tictactoe.domain.user.service.AuthServiceImp;
+import com.example.tictactoe.domain.user.service.UserServiceImp;
+import com.example.tictactoe.web.game_session.mapper.WebMapperImp;
+import com.example.tictactoe.web.game_session.model.WebModel;
 import com.example.tictactoe.utils.CommonProperties;
-import com.example.tictactoe.domain.model.Board;
 import com.example.tictactoe.domain.algorithm.MinMaxAlgorithm;
-import com.example.tictactoe.domain.imp.GameRules;
-import com.example.tictactoe.domain.model.GameSession;
-import com.example.tictactoe.domain.model.TicTacRulesImp;
+import com.example.tictactoe.domain.game_session.imp.GameRules;
+import com.example.tictactoe.domain.game_session.model.GameSession;
+import com.example.tictactoe.domain.game_session.model.TicTacRulesImp;
+import com.example.tictactoe.domain.game_session.model.Board;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -52,12 +54,6 @@ public class TicTacConfiguration {
     public GameSession gameSession(Board board) {
         return new GameSession(board);
     }
-
-//    @Bean
-//    @Scope("prototype")
-//    public User user(String login, String password){
-//        return new User(login, password);
-//    }
 
     @Bean
     @Scope("prototype")
@@ -108,8 +104,14 @@ public class TicTacConfiguration {
         return new GameSessionServiceImp(gameRepository, rules, minMax, commonProperties);
     }
 
+    //для авторизации пользователя
     @Bean
     public UserService userService(UserRepository userRepository){
         return new UserServiceImp(userRepository);
+    }
+
+    @Bean
+    public AuthService authService(UserService userService){
+        return new AuthServiceImp(userService);
     }
 }

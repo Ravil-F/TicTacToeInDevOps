@@ -1,14 +1,15 @@
-package com.example.tictactoe.domain.service;
+package com.example.tictactoe.domain.game_session.service;
 
 import com.example.tictactoe.datasource.game_session.imp.GameRepository;
 import com.example.tictactoe.domain.algorithm.MinMaxAlgorithm;
-import com.example.tictactoe.domain.enum_type.GameStatus;
-import com.example.tictactoe.domain.enum_type.Player;
-import com.example.tictactoe.domain.imp.GameRules;
-import com.example.tictactoe.domain.imp.GameSessionService;
-import com.example.tictactoe.domain.model.Board;
+import com.example.tictactoe.domain.game_session.enum_type.GameStatus;
+import com.example.tictactoe.domain.game_session.enum_type.Player;
+import com.example.tictactoe.domain.game_session.imp.GameRules;
+import com.example.tictactoe.domain.game_session.imp.GameSessionService;
+import com.example.tictactoe.domain.game_session.model.Board;
+import com.example.tictactoe.domain.game_session.model.GameSession;
 import com.example.tictactoe.utils.CommonProperties;
-import com.example.tictactoe.domain.model.GameSession;
+
 
 import java.util.UUID;
 import java.util.List;

@@ -2,10 +2,10 @@ package com.example.tictactoe.datasource.game_session.mapper;
 
 import com.example.tictactoe.datasource.game_session.imp.GameSessionMapper;
 import com.example.tictactoe.datasource.game_session.model.GameSessionEntity;
-import com.example.tictactoe.domain.enum_type.GameStatus;
-import com.example.tictactoe.domain.enum_type.Player;
-import com.example.tictactoe.domain.model.Board;
-import com.example.tictactoe.domain.model.GameSession;
+import com.example.tictactoe.domain.game_session.enum_type.GameStatus;
+import com.example.tictactoe.domain.game_session.enum_type.Player;
+import com.example.tictactoe.domain.game_session.model.Board;
+import com.example.tictactoe.domain.game_session.model.GameSession;
 import com.example.tictactoe.utils.CommonProperties;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;

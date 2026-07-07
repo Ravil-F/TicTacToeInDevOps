@@ -1,6 +1,6 @@
-package com.example.tictactoe.domain.model;
+package com.example.tictactoe.domain.game_session.model;
 
-import com.example.tictactoe.domain.imp.Check;
+import com.example.tictactoe.domain.game_session.imp.Check;
 
 final public class Board implements Check {
     private int[][] matrix;

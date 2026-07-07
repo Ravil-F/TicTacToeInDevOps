@@ -1,7 +1,7 @@
 package com.example.tictactoe.domain.algorithm;
 
-import com.example.tictactoe.domain.imp.GameRules;
-import com.example.tictactoe.domain.model.Board;
+import com.example.tictactoe.domain.game_session.imp.GameRules;
+import com.example.tictactoe.domain.game_session.model.Board;
 
 final public class MinMaxAlgorithm {
     private final GameRules rules;

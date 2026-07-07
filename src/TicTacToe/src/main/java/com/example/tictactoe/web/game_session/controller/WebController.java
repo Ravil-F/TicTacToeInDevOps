@@ -1,19 +1,18 @@
-package com.example.tictactoe.web.controller;
+package com.example.tictactoe.web.game_session.controller;
 
-
-import com.example.tictactoe.datasource.user.imp.UserRepository;
-import com.example.tictactoe.domain.model.User;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
-import com.example.tictactoe.web.imp.WebMapper;
-import com.example.tictactoe.web.model.MoveRequest;
-import com.example.tictactoe.web.model.WebModel;
-import com.example.tictactoe.domain.imp.GameSessionService;
-import com.example.tictactoe.domain.model.GameSession;
+import com.example.tictactoe.datasource.user.imp.UserRepository;
+import com.example.tictactoe.domain.user.model.User;
+import com.example.tictactoe.web.game_session.imp.WebMapper;
+import com.example.tictactoe.web.game_session.model.MoveRequest;
+import com.example.tictactoe.web.game_session.model.WebModel;
+import com.example.tictactoe.domain.game_session.imp.GameSessionService;
+import com.example.tictactoe.domain.game_session.model.GameSession;
 
 import java.util.List;
 import java.util.UUID;
@@ -22,7 +21,7 @@ import java.util.stream.Collectors;
 @RestController
 public class WebController {
     private final GameSessionService service;
-    private WebMapper webMapper;
+    private final WebMapper webMapper;
 
     private final UserRepository userRepository;
 

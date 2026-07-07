@@ -1,6 +1,6 @@
 package com.example.tictactoe.datasource.game_session.imp;
 
-import com.example.tictactoe.domain.model.GameSession;
+import com.example.tictactoe.domain.game_session.model.GameSession;
 
 import java.util.List;
 import java.util.Optional;

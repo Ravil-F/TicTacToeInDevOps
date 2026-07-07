@@ -1,9 +1,9 @@
-package com.example.tictactoe.domain.model;
+package com.example.tictactoe.domain.game_session.model;
+
+import com.example.tictactoe.domain.game_session.enum_type.GameStatus;
+import com.example.tictactoe.domain.game_session.enum_type.Player;
 
 import java.util.UUID;
-
-import com.example.tictactoe.domain.enum_type.GameStatus;
-import com.example.tictactoe.domain.enum_type.Player;
 
 final public class GameSession {
     private final Board board;
