@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import com.example.tictactoe.datasource.user.imp.UserRepository;
-import com.example.tictactoe.domain.user.model.User;
 import com.example.tictactoe.web.game_session.imp.WebGameSessionMapper;
 import com.example.tictactoe.web.game_session.model.WebMoveRequest;
 import com.example.tictactoe.web.game_session.model.WebGameSessionModel;
@@ -56,11 +55,5 @@ public class GameSessionController {
             request.getY(),
             request.getValue());
         return webMapper.toWeb(session);
-    }
-
-    //Для пользователя
-    @PostMapping("/tictactoe/user")
-    public User createUser(@RequestBody User user){
-        return userRepository.save(user);
     }
 }

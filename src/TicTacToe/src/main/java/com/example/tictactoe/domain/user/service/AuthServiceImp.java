@@ -8,6 +8,7 @@ import com.example.tictactoe.web.user.model.SingUpRequest;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.Optional;
+import java.util.UUID;
 
 public class AuthServiceImp implements AuthService {
     private final UserService userService;
