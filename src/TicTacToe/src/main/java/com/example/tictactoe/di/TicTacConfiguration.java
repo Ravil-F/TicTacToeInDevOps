@@ -25,6 +25,7 @@ import com.example.tictactoe.domain.game_session.model.GameSession;
 import com.example.tictactoe.domain.game_session.model.TicTacRulesImp;
 import com.example.tictactoe.domain.game_session.model.Board;
 
+import com.example.tictactoe.web.security.AuthFilter;
 import com.example.tictactoe.web.user.imp.WebUserMapper;
 import com.example.tictactoe.web.user.mapper.WebUserMapperImp;
 import org.springframework.beans.factory.annotation.Value;
@@ -120,5 +121,11 @@ public class TicTacConfiguration {
     @Bean
     public WebUserMapper webUserMapper(){
         return new WebUserMapperImp();
+    }
+
+    //для слоя security
+    @Bean
+    public AuthFilter authFilter(AuthService authService){
+        return new AuthFilter(authService);
     }
 }

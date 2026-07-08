@@ -1,4 +1,4 @@
-package com.example.tictactoe.web.filter;
+package com.example.tictactoe.web.security;
 
 import com.example.tictactoe.domain.user.imp.AuthService;
 import com.example.tictactoe.domain.user.model.User;
@@ -11,7 +11,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.web.filter.GenericFilterBean;
 
 import java.io.IOException;
-import java.util.UUID;
 
 public class AuthFilter extends GenericFilterBean {
     private final AuthService authService;
@@ -26,6 +25,12 @@ public class AuthFilter extends GenericFilterBean {
                          FilterChain filterChain) throws IOException, ServletException {
         HttpServletRequest httpServletRequest = (HttpServletRequest) servletRequest;
         HttpServletResponse httpServletResponse = (HttpServletResponse) servletResponse;
+
+        String path = ((HttpServletRequest) servletRequest).getRequestURI();
+        if (path.equals("/tictactoe/auth/register") || path.equals("/tictactoe/auth/login")) {
+            filterChain.doFilter(servletRequest, servletResponse);
+            return;
+        }
 
         //получаем заголовок. В Postman->Authorization
         String authHeang = httpServletRequest.getHeader("Authorization");
