@@ -19,6 +19,12 @@ public class GameSessionEntity {
     @Column(name="matrix_json", columnDefinition="TEXT")
     private String matrixJson;
 
+    @Column(name="player_x")
+    private UUID playerX;
+
+    @Column(name="player_o")
+    private UUID playerO;
+
     public GameSessionEntity() {
     }
 
@@ -52,5 +58,21 @@ public class GameSessionEntity {
 
     public void setCurrentPlayer(String currentPlayer) {
         this.currentPlayer = currentPlayer;
+    }
+
+    public UUID getPlayerX() {
+        return playerX;
+    }
+
+    public void setPlayerX(UUID playerX) {
+        this.playerX = playerX;
+    }
+
+    public UUID getPlayerO() {
+        return playerO;
+    }
+
+    public void setPlayerO(UUID playerO) {
+        this.playerO = playerO;
     }
 }

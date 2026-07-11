@@ -49,7 +49,9 @@ public class GameSessionMapperImp implements GameSessionMapper {
 
         GameSession gameSession = new GameSession(entity.getId(), board,
             GameStatus.valueOf(entity.getGameStatus()),
-            Player.valueOf(entity.getCurrentPlayer()));
+            Player.valueOf(entity.getCurrentPlayer()),
+                entity.getPlayerX(),
+                entity.getPlayerO());
 
         return gameSession;
     }
@@ -63,6 +65,8 @@ public class GameSessionMapperImp implements GameSessionMapper {
         entity.setMatrixJson(string_matrix);
         entity.setGameStatus(gameSession.getStatus().name());
         entity.setCurrentPlayer(gameSession.getCurrentPlayer().name());
+        entity.setPlayerX((gameSession.getPlayerX()));
+        entity.setPlayerO(gameSession.getPlayerO());
         return entity;
     }
 }
