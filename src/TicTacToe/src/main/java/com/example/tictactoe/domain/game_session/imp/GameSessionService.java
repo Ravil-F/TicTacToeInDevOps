@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.UUID;
 
 public interface GameSessionService {
-    public GameSession createGame();
+    public GameSession createGame(UUID playerId, String mode);
 
     public GameSession getGame(UUID id);
 

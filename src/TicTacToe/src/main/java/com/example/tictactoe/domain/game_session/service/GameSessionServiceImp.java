@@ -31,9 +31,20 @@ public class GameSessionServiceImp implements GameSessionService {
     }
 
     @Override
-    public GameSession createGame() {
+    public GameSession createGame(UUID playerId, String mode) {
         Board board = new Board(commonProperties.getSize());
         GameSession newGame = new GameSession(board);
+        newGame.setPlayerX(playerId);
+
+        if("pk".equalsIgnoreCase(mode)){
+            newGame.setPlayerO(null);
+            newGame.setStatus(GameStatus.IN_PROGRESS);
+            newGame.setCurrentPlayer(Player.X);
+        }else{
+            newGame.setStatus(GameStatus.WAITING);
+            newGame.setCurrentPlayer(Player.X);
+        }
+
         return gameRepository.save(newGame);
     }
 

@@ -1,5 +1,8 @@
 package com.example.tictactoe.web.game_session.model;
 
+
+//DTO - Data Transfer Object
+// для принятия от пользователя координаты хода и значения
 public class WebMoveRequest {
     private int x;
     private int y;

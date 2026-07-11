@@ -4,6 +4,8 @@ import com.example.tictactoe.utils.CommonProperties;
 
 import java.util.UUID;
 
+//DTO - Data Transfer Object
+// для принятия от пользователя игру
 public class WebGameSessionModel {
     private UUID id;
     private int[][] matrix;
