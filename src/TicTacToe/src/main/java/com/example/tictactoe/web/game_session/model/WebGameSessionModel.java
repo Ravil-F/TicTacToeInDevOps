@@ -9,6 +9,8 @@ public class WebGameSessionModel {
     private int[][] matrix;
     private String status;
     private String currentPlayer;
+    private UUID playerX;
+    private UUID playerO;
 
     public WebGameSessionModel(CommonProperties commonProperties) {
         this.matrix = new int[commonProperties.getSize()][commonProperties.getSize()];
@@ -44,5 +46,21 @@ public class WebGameSessionModel {
 
     public void setCurrentPlayer(String currentPlayer) {
         this.currentPlayer = currentPlayer;
+    }
+
+    public UUID getPlayerX() {
+        return playerX;
+    }
+
+    public void setPlayerX(UUID playerX) {
+        this.playerX = playerX;
+    }
+
+    public UUID getPlayerO() {
+        return playerO;
+    }
+
+    public void setPlayerO(UUID playerO) {
+        this.playerO = playerO;
     }
 }

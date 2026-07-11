@@ -23,6 +23,8 @@ public class WebGameSessionMapperImp implements WebGameSessionMapper {
         newWebModel.setMatrix(gameSession.getBoard().getMatrix());
         newWebModel.setCurrentPlayer(gameSession.getCurrentPlayer().name());
         newWebModel.setStatus(gameSession.getStatus().name());
+        newWebModel.setPlayerX(gameSession.getPlayerX());
+        newWebModel.setPlayerO(gameSession.getPlayerO());
         return newWebModel;
     }
 
