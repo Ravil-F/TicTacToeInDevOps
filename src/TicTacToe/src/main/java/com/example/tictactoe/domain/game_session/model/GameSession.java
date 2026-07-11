@@ -10,12 +10,16 @@ final public class GameSession {
     private final UUID uuid;
     private GameStatus status;
     private Player currentPlayer;
+    private UUID playerX;
+    private UUID playerO;
 
-    public GameSession(UUID id, Board board, GameStatus gameStatus, Player player) {
+    public GameSession(UUID id, Board board, GameStatus gameStatus, Player player, UUID playerX, UUID playerO) {
         this.uuid = id;
         this.board = board;
         this.currentPlayer = player;
         this.status = gameStatus;
+        this.playerX = playerX;
+        this.playerO = playerO;
     }
 
     public GameSession(Board board) {
@@ -47,5 +51,21 @@ final public class GameSession {
 
     public void setCurrentPlayer(Player currentPlayer) {
         this.currentPlayer = currentPlayer;
+    }
+
+    public UUID getPlayerX() {
+        return playerX;
+    }
+
+    public void setPlayerX(UUID playerX) {
+        this.playerX = playerX;
+    }
+
+    public UUID getPlayerO() {
+        return playerO;
+    }
+
+    public void setPlayerO(UUID playerO) {
+        this.playerO = playerO;
     }
 }
