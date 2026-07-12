@@ -1,6 +1,7 @@
 package com.example.tictactoe.web.game_session.controller;
 
 import com.example.tictactoe.domain.game_session.enum_type.GameStatus;
+import com.example.tictactoe.web.game_session.model.WebCreateGameMode;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -46,8 +47,10 @@ public class GameSessionController {
     }
 
     @PostMapping("/tictactoe")
-    public WebGameSessionModel createGame() {
-        GameSession session = service.createGame();
+    public WebGameSessionModel createGame(@RequestBody WebCreateGameMode mode
+                                            ,HttpServletRequest request) {
+        UUID userID = (UUID) request.getAttribute("userId");
+        GameSession session = service.createGame(userID, mode.getMode());
         return webMapper.toWeb(session);
     }
 
@@ -71,7 +74,7 @@ public class GameSessionController {
     @GetMapping("/tictactoe/game/twoplayer")
     public List<WebGameSessionModel> getGameTwoPlayer(){
         return service.getAllGames().stream()
-                .filter(game -> game.setCurrentPlayer() == GameStatus.WAITING)
+                .filter(game -> game.setStatus() == GameStatus.WAITING)
                 .map(webMapper::toWeb)
                 .collect(Collectors.toList());
     }
