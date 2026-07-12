@@ -8,6 +8,8 @@ import java.util.UUID;
 public interface GameSessionService {
     public GameSession createGame(UUID playerId, String mode);
 
+    public GameSession addingSecondPlayer(UUID gameID, UUID playerID);
+
     public GameSession getGame(UUID id);
 
     public GameSession makeMove(UUID id, int x, int y, int value);

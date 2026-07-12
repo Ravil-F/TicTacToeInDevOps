@@ -49,6 +49,20 @@ public class GameSessionServiceImp implements GameSessionService {
     }
 
     @Override
+    public GameSession addingSecondPlayer(UUID gameID, UUID playerID){
+        GameSession gameSession = gameRepository.findById(gameID)
+                .orElseThrow(()->new RuntimeException("Game not foud"));
+
+        if(gameSession.getStatus() != GameStatus.WAITING)
+            throw new IllegalArgumentException("Game is not waiting for players");
+
+        gameSession.setPlayerO(playerID);
+        gameSession.setStatus(GameStatus.IN_PROGRESS);
+        gameSession.setCurrentPlayer(Player.X);
+        return gameSession;
+    }
+
+    @Override
     public GameSession getGame(UUID id) {
         return gameRepository.findById(id).orElseThrow(() -> new RuntimeException("Error: game not found"));
     }
