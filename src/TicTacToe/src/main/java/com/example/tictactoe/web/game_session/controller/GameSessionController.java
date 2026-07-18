@@ -39,6 +39,7 @@ public class GameSessionController {
         return webMapper.toWeb(session);
     }
 
+    //просмотр всех игр
     @GetMapping("/tictactoe/game")
     public List<WebGameSessionModel> getAllGames() {
         return service.getAllGames().stream()
@@ -46,6 +47,7 @@ public class GameSessionController {
             .collect(Collectors.toList());
     }
 
+    //создание игры
     @PostMapping("/tictactoe")
     public WebGameSessionModel createGame(@RequestBody WebCreateGameMode mode
                                             ,HttpServletRequest request) {
@@ -74,7 +76,7 @@ public class GameSessionController {
     @GetMapping("/tictactoe/game/twoplayer")
     public List<WebGameSessionModel> getGameTwoPlayer(){
         return service.getAllGames().stream()
-                .filter(game -> game.setStatus() == GameStatus.WAITING)
+                .filter(game -> game.getStatus() == GameStatus.WAITING)
                 .map(webMapper::toWeb)
                 .collect(Collectors.toList());
     }

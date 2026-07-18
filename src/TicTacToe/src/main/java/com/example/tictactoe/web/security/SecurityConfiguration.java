@@ -18,9 +18,9 @@ public class SecurityConfiguration {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
         return httpSecurity.csrf(AbstractHttpConfigurer::disable) //отключение CSRF-защиту
-                .authorizeHttpRequests(authFilter -> authFilter
+                .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/tictactoe/auth/register", "/tictactoe/auth/login").permitAll() //доступны для авторизации
-                        .anyRequest().authenticated()) //другие запросы требуют авторизации
+                        .anyRequest().permitAll()) //другие запросы отработают
                 .addFilterBefore(authFilter, UsernamePasswordAuthenticationFilter.class).build(); //добавление AuthFilter перед стартом
     }
 }
