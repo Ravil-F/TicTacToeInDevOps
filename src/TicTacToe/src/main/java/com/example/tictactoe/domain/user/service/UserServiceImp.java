@@ -6,6 +6,7 @@ import com.example.tictactoe.domain.user.model.User;
 
 
 import java.util.Optional;
+import java.util.UUID;
 
 public class UserServiceImp implements UserService {
     private final UserRepository userRepository;
@@ -36,5 +37,10 @@ public class UserServiceImp implements UserService {
     @Override
     public boolean checkPassword(User user, String password) {
         return user.getPassword().equals(password);
+    }
+
+    @Override
+    public User getUserId(UUID id) {
+        return userRepository.findById(id).orElseThrow(() -> new RuntimeException("User not found"));
     }
 }

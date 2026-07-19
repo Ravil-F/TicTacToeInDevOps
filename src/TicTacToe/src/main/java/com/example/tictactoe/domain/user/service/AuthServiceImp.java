@@ -58,4 +58,9 @@ public class AuthServiceImp implements AuthService {
             throw new RuntimeException("Authorization error");
         }
     }
+
+    @Override
+    public User getUserId(UUID id) {
+        return userService.getUserId(id);
+    }
 }

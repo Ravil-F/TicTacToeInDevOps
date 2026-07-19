@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/tictactoe/auth")
@@ -38,6 +39,12 @@ public class AuthController {
         if (user == null) {
             throw new IllegalArgumentException("Error: Invalid credentials");
         }
+        return mapper.toWeb(user);
+    }
+
+    @GetMapping("/user/{id}")
+    public WebUserModel getUser(@PathVariable UUID id) {
+        User user = authService.getUserId(id);
         return mapper.toWeb(user);
     }
 }
