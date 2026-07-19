@@ -13,6 +13,7 @@ import com.example.tictactoe.utils.CommonProperties;
 
 import java.util.UUID;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class GameSessionServiceImp implements GameSessionService {
     private final GameRepository gameRepository;
@@ -73,18 +74,27 @@ public class GameSessionServiceImp implements GameSessionService {
     }
 
     @Override
+    public List<GameSession> getAvailableGame(){
+        return gameRepository.findAll().stream().
+                filter(game -> game.getStatus() == GameStatus.WAITING)
+                .collect(Collectors.toList());
+    }
+
+    @Override
     public GameSession makeMove(UUID id, int x, int y, int value) {
         GameSession session = gameRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Error: game not found"));
 
-        if (session.getStatus() == GameStatus.IN_PROGRESS &&
-            session.getCurrentPlayer() == Player.X)
-            session = makePlayerMove(session, x, y, value);
+//        if (session.getStatus() == GameStatus.IN_PROGRESS &&
+//            session.getCurrentPlayer() == Player.X)
+//            session = makePlayerMove(session, x, y, value);
+//
+//        if (session.getStatus() == GameStatus.IN_PROGRESS &&
+//            session.getCurrentPlayer() == Player.O) {
+//            session = makeComputerMove(session, -value);
+//        }
 
-        if (session.getStatus() == GameStatus.IN_PROGRESS &&
-            session.getCurrentPlayer() == Player.O) {
-            session = makeComputerMove(session, -value);
-        }
+
 
         return gameRepository.save(session);
     }

@@ -21,4 +21,6 @@ public interface GameSessionService {
     public GameSession makeComputerMove(GameSession session, int value);
 
     public List<GameSession> getAllGames();
+
+    public List<GameSession> getAvailableGame();
 }

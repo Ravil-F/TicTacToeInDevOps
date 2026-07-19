@@ -75,8 +75,7 @@ public class GameSessionController {
 
     @GetMapping("/tictactoe/game/twoplayer")
     public List<WebGameSessionModel> getGameTwoPlayer(){
-        return service.getAllGames().stream()
-                .filter(game -> game.getStatus() == GameStatus.WAITING)
+        return service.getAvailableGame().stream()
                 .map(webMapper::toWeb)
                 .collect(Collectors.toList());
     }
