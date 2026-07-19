@@ -85,16 +85,15 @@ public class GameSessionServiceImp implements GameSessionService {
         GameSession session = gameRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Error: game not found"));
 
-//        if (session.getStatus() == GameStatus.IN_PROGRESS &&
-//            session.getCurrentPlayer() == Player.X)
-//            session = makePlayerMove(session, x, y, value);
-//
-//        if (session.getStatus() == GameStatus.IN_PROGRESS &&
-//            session.getCurrentPlayer() == Player.O) {
-//            session = makeComputerMove(session, -value);
-//        }
+        if(session.getCurrentPlayer() == Player.X)
+            session = makePlayerMove(session, x, y, value);
 
-
+        if(session.getCurrentPlayer() == Player.O){
+            if(session.getPlayerO() == null)
+                session = makeComputerMove(session, -value);
+            else
+                session = makePlayerMove(session, x, y, value);
+        }
 
         return gameRepository.save(session);
     }
@@ -136,8 +135,10 @@ public class GameSessionServiceImp implements GameSessionService {
 
         if (rules.isDraw(session.getBoard()))
             session.setStatus(GameStatus.DRAW);
-        else if (rules.isWinner(session.getBoard(), value))
-            session.setStatus(GameStatus.X_WON);
+        else if (rules.isWinner(session.getBoard(), value)) {
+            if(value == 1) session.setStatus(GameStatus.X_WON);
+            else session.setStatus(GameStatus.O_WON);
+        }
         else
             session.setCurrentPlayer(Player.O);
 
