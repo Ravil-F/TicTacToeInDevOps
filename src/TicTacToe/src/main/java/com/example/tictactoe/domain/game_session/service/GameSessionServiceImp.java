@@ -125,10 +125,7 @@ public class GameSessionServiceImp implements GameSessionService {
     }
 
     public GameSession makePlayerMove(GameSession session, int x, int y, int value) {
-        if (value != 1)
-            throw new IllegalArgumentException("Error: wrong value");
-
-        if (validatingPlayingField(session, x, y)) {
+          if (validatingPlayingField(session, x, y)) {
             session.getBoard().putValue(x, y, value);
         } else
             throw new IllegalArgumentException("Error: cell is not empty");
