@@ -32,7 +32,7 @@ public class WebMoveRequest {
         return value;
     }
 
-    public void setValue(char value) {
+    public void setValue(int value) {
         this.value = value;
     }
 }

@@ -11,6 +11,7 @@ import com.example.tictactoe.domain.game_session.model.GameSession;
 import com.example.tictactoe.utils.CommonProperties;
 
 
+import java.util.Arrays;
 import java.util.UUID;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -60,7 +61,7 @@ public class GameSessionServiceImp implements GameSessionService {
         gameSession.setPlayerO(playerID);
         gameSession.setStatus(GameStatus.IN_PROGRESS);
         gameSession.setCurrentPlayer(Player.X);
-        return gameSession;
+        return gameRepository.save(gameSession);
     }
 
     @Override
@@ -85,14 +86,29 @@ public class GameSessionServiceImp implements GameSessionService {
         GameSession session = gameRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Error: game not found"));
 
-        if(session.getCurrentPlayer() == Player.X)
-            session = makePlayerMove(session, x, y, value);
+        if(session.getStatus() != GameStatus.IN_PROGRESS)
+            throw new IllegalArgumentException("GameOver. The player winner: " + session.getStatus());
 
-        if(session.getCurrentPlayer() == Player.O){
-            if(session.getPlayerO() == null)
+        if (session.getCurrentPlayer() == Player.X && value != 1)
+            throw new IllegalArgumentException("Error: the value of player X = 1");
+
+        if (session.getCurrentPlayer() == Player.O && value != -1)
+            throw new IllegalArgumentException("Error: the value of player 0 = -1");
+
+        if(session.getCurrentPlayer() == Player.X) {
+            session = makePlayerMove(session, x, y, value);
+            if (session.getStatus() == GameStatus.IN_PROGRESS) {
+                session.setCurrentPlayer(Player.O);
+            }
+        }
+        else if (session.getCurrentPlayer() == Player.O) {
+            if (session.getPlayerO() == null)
                 session = makeComputerMove(session, -value);
-            else
-                session = makePlayerMove(session, x, y, value);
+            else session = makePlayerMove(session, x ,y, value);
+
+            if (session.getStatus() == GameStatus.IN_PROGRESS) {
+                session.setCurrentPlayer(Player.X);
+            }
         }
 
         return gameRepository.save(session);
@@ -100,9 +116,7 @@ public class GameSessionServiceImp implements GameSessionService {
 
     @Override
     public boolean validatingPlayingField(GameSession session, int x, int y) {
-        if (session.getBoard().takeValue(x, y) == 0)
-            return true;
-        return false;
+        return session.getBoard().takeValue(x, y) == 0;
     }
 
     @Override
@@ -116,8 +130,6 @@ public class GameSessionServiceImp implements GameSessionService {
                 session.setStatus(GameStatus.O_WON);
             } else if (rules.isDraw(session.getBoard())) {
                 session.setStatus(GameStatus.DRAW);
-            } else {
-                session.setCurrentPlayer(Player.X);
             }
         }
 
@@ -125,10 +137,10 @@ public class GameSessionServiceImp implements GameSessionService {
     }
 
     public GameSession makePlayerMove(GameSession session, int x, int y, int value) {
-          if (validatingPlayingField(session, x, y)) {
-            session.getBoard().putValue(x, y, value);
-        } else
-            throw new IllegalArgumentException("Error: cell is not empty");
+        if (!validatingPlayingField(session, x, y))
+            throw new IllegalArgumentException("Error: cell is not empty.");
+
+        session.getBoard().putValue(x, y, value);
 
         if (rules.isDraw(session.getBoard()))
             session.setStatus(GameStatus.DRAW);
@@ -136,8 +148,6 @@ public class GameSessionServiceImp implements GameSessionService {
             if(value == 1) session.setStatus(GameStatus.X_WON);
             else session.setStatus(GameStatus.O_WON);
         }
-        else
-            session.setCurrentPlayer(Player.O);
 
         return session;
     }

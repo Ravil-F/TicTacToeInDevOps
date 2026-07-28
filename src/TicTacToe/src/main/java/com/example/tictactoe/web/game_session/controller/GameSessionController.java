@@ -1,6 +1,5 @@
 package com.example.tictactoe.web.game_session.controller;
 
-import com.example.tictactoe.domain.game_session.enum_type.GameStatus;
 import com.example.tictactoe.web.game_session.model.WebCreateGameMode;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.web.bind.annotation.GetMapping;

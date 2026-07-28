@@ -8,5 +8,5 @@ import java.util.UUID;
 public interface AuthService {
    public boolean registration(SingUpRequest request);
    public User credential(String credential);
-   public User getUserId(UUID id)
+   public User getUserId(UUID id);
 }

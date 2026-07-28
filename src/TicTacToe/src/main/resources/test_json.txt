@@ -1,13 +1,24 @@
 {
-    "login": "test1",
-    "password": "test1"
+    "login": "testX",
+    "password": "testX"
 }
 
 {
-    "login": "test2",
-    "password": "test2"
+    "login": "test0",
+    "password": "test0"
 }
 
 {
-    "mode": "friend"
+    "mode": "player"
+}
+
+{
+    "mode": "pk"
+}
+
+
+{
+    "x": 1,
+    "y": 1,
+    "value": -1
 }
