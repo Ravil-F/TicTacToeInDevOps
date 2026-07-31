@@ -89,10 +89,6 @@ public class GameSessionServiceImp implements GameSessionService {
         if(session.getStatus() != GameStatus.IN_PROGRESS)
             throw new IllegalArgumentException("GameOver. The player winner: " + session.getStatus());
 
-//        UUID tmpId = gameRepository.findById();
-
-
-        //добавить проверку на то, что Х игрок = Id
         if (session.getCurrentPlayer() == Player.X) {
             if (!userID.equals(session.getPlayerX()))
                 throw new IllegalArgumentException("Error: not player X.");
@@ -100,8 +96,8 @@ public class GameSessionServiceImp implements GameSessionService {
                 throw new IllegalArgumentException("Error: the value of player X = 1");
         }
 
-        if (session.getCurrentPlayer() == Player.O) {
-            if (!userID.equals(session.getPlayerO()) && session.getPlayerO() != null)
+        if (session.getCurrentPlayer() == Player.O && session.getPlayerO() != null) {
+            if (!userID.equals(session.getPlayerO()))
                 throw new IllegalArgumentException("Error: not player 0.");
             if (value != -1)
                 throw new IllegalArgumentException("Error: the value of player 0 = -1");
@@ -113,14 +109,13 @@ public class GameSessionServiceImp implements GameSessionService {
                 session.setCurrentPlayer(Player.O);
             }
         }
-        else if (session.getCurrentPlayer() == Player.O) {
+
+        System.out.println("currentPayer = " + session.getCurrentPlayer());
+        if(session.getStatus() == GameStatus.IN_PROGRESS && session.getCurrentPlayer() == Player.O){
             if (session.getPlayerO() == null)
                 session = makeComputerMove(session, -value);
-            else session = makePlayerMove(session, x ,y, value);
-
-            if (session.getStatus() == GameStatus.IN_PROGRESS) {
-                session.setCurrentPlayer(Player.X);
-            }
+            else session = makePlayerMove(session, x, y, value);
+            session.setCurrentPlayer(Player.X);
         }
 
         return gameRepository.save(session);
