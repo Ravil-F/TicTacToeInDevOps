@@ -56,10 +56,14 @@ public class GameSessionController {
     }
 
     @PostMapping("/tictactoe/{id}")
-    public WebGameSessionModel makeMove(@PathVariable("id") UUID id, @RequestBody WebMoveRequest request) {
+    public WebGameSessionModel makeMove(@PathVariable("id") UUID id,
+                                        @RequestBody WebMoveRequest request,
+                                        HttpServletRequest httpServletRequest) {
+        UUID userID = (UUID)httpServletRequest.getAttribute("userId");
         GameSession session = service.makeMove(id, request.getX(),
             request.getY(),
-            request.getValue());
+            request.getValue(),
+                userID);
         return webMapper.toWeb(session);
     }
 

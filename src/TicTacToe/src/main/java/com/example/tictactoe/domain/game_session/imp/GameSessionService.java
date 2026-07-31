@@ -12,7 +12,7 @@ public interface GameSessionService {
 
     public GameSession getGame(UUID id);
 
-    public GameSession makeMove(UUID id, int x, int y, int value);
+    public GameSession makeMove(UUID id, int x, int y, int value, UUID userID);
 
     public boolean validatingPlayingField(GameSession session, int x, int y);
 

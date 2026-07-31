@@ -82,18 +82,30 @@ public class GameSessionServiceImp implements GameSessionService {
     }
 
     @Override
-    public GameSession makeMove(UUID id, int x, int y, int value) {
+    public GameSession makeMove(UUID id, int x, int y, int value, UUID userID) {
         GameSession session = gameRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Error: game not found"));
 
         if(session.getStatus() != GameStatus.IN_PROGRESS)
             throw new IllegalArgumentException("GameOver. The player winner: " + session.getStatus());
 
-        if (session.getCurrentPlayer() == Player.X && value != 1)
-            throw new IllegalArgumentException("Error: the value of player X = 1");
+//        UUID tmpId = gameRepository.findById();
 
-        if (session.getCurrentPlayer() == Player.O && value != -1)
-            throw new IllegalArgumentException("Error: the value of player 0 = -1");
+
+        //добавить проверку на то, что Х игрок = Id
+        if (session.getCurrentPlayer() == Player.X) {
+            if (!userID.equals(session.getPlayerX()))
+                throw new IllegalArgumentException("Error: not player X.");
+            if (value != 1)
+                throw new IllegalArgumentException("Error: the value of player X = 1");
+        }
+
+        if (session.getCurrentPlayer() == Player.O) {
+            if (!userID.equals(session.getPlayerO()) && session.getPlayerO() != null)
+                throw new IllegalArgumentException("Error: not player 0.");
+            if (value != -1)
+                throw new IllegalArgumentException("Error: the value of player 0 = -1");
+        }
 
         if(session.getCurrentPlayer() == Player.X) {
             session = makePlayerMove(session, x, y, value);
