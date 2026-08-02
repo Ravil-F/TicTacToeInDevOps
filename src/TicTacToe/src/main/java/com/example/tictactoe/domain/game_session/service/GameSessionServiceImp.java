@@ -107,10 +107,11 @@ public class GameSessionServiceImp implements GameSessionService {
             session = makePlayerMove(session, x, y, value);
             if (session.getStatus() == GameStatus.IN_PROGRESS) {
                 session.setCurrentPlayer(Player.O);
+                if(session.getPlayerO() != null)
+                    return gameRepository.save(session);
             }
         }
 
-        System.out.println("currentPayer = " + session.getCurrentPlayer());
         if(session.getStatus() == GameStatus.IN_PROGRESS && session.getCurrentPlayer() == Player.O){
             if (session.getPlayerO() == null)
                 session = makeComputerMove(session, -value);
