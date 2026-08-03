@@ -42,7 +42,7 @@ public class GameSessionServiceImp implements GameSessionService {
             newGame.setPlayerO(null);
             newGame.setStatus(GameStatus.IN_PROGRESS);
             newGame.setCurrentPlayer(Player.X);
-        }else{
+        }else if("player".equalsIgnoreCase(mode)){
             newGame.setStatus(GameStatus.WAITING);
             newGame.setCurrentPlayer(Player.X);
         }
