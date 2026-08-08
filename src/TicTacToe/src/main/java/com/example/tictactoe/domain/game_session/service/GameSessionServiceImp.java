@@ -10,8 +10,6 @@ import com.example.tictactoe.domain.game_session.model.Board;
 import com.example.tictactoe.domain.game_session.model.GameSession;
 import com.example.tictactoe.utils.CommonProperties;
 
-
-import java.util.Arrays;
 import java.util.UUID;
 import java.util.List;
 import java.util.stream.Collectors;

@@ -123,9 +123,4 @@ public class TicTacConfiguration {
         return new WebUserMapperImp();
     }
 
-    //для слоя security
-//    @Bean
-//    public AuthFilter authFilter(AuthService authService){
-//        return new AuthFilter(authService);
-//    }
 }
