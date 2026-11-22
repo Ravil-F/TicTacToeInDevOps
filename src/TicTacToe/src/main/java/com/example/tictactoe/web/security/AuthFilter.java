@@ -1,7 +1,7 @@
 package com.example.tictactoe.web.security;
 
-import com.example.tictactoe.domain.user.imp.AuthService;
-import com.example.tictactoe.domain.user.model.User;
+import com.example.tictactoe.domain.model.User;
+import com.example.tictactoe.domain.service.AuthService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRequest;
@@ -34,7 +34,18 @@ public class AuthFilter extends GenericFilterBean {
             return;
         }
 
-        //получаем заголовок. В Postman->Authorization
+        if (path.equals("/") ||
+                path.equals("/index.html") ||
+                path.equals("/favicon.ico") ||
+                path.startsWith("/css/") ||
+                path.startsWith("/js/") ||
+                path.startsWith("/images/") ||
+                path.startsWith("/webjars/")) {
+            filterChain.doFilter(servletRequest, servletResponse);
+            return;
+        }
+
+        //получаем заголовок.
         String authHeang = httpServletRequest.getHeader("Authorization");
 
         //проверка, если заголовка нет или не Basic, то код ошибки 401

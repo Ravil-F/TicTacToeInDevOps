@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>TicTacToe</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: system-ui, sans-serif; margin: 0; padding: 20px; background: #f4f5f7; color: #222; }
+        h1, h2, h3 { margin: 0 0 10px; }
+        h1 { font-size: 22px; }
+        h3 { font-size: 15px; margin-top: 4px; color: #555; }
+        .card { background: #fff; border-radius: 8px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.06); max-width: 760px; }
+        input, select, button { font: inherit; padding: 8px 10px; border-radius: 6px; border: 1px solid #ccc; }
+        button { cursor: pointer; background: #2563eb; color: #fff; border: none; }
+        button:hover { background: #1d4ed8; }
+        button.secondary { background: #e5e7eb; color: #222; }
+        button.secondary:hover { background: #d1d5db; }
+        button:disabled { opacity: .5; cursor: not-allowed; }
+        .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .msg { margin-top: 8px; font-size: 13px; color: #555; min-height: 18px; }
+        .game-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px; border-bottom: 1px solid #eee; font-size: 13px; flex-wrap: wrap; }
+        .game-item:last-child { border-bottom: none; }
+        .game-item .actions { display: flex; gap: 6px; }
+        .mono { font-family: ui-monospace, monospace; font-size: 12px; color: #555; }
+        .grid { display: grid; grid-template-columns: repeat(3, 64px); gap: 4px; margin-top: 12px; }
+        .cell { width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;
+            font-size: 32px; font-weight: bold; background: #eef2ff; border-radius: 6px; cursor: pointer; user-select: none; }
+        .cell:hover { background: #e0e7ff; }
+        .cell.filled { cursor: default; }
+        .cell.filled:hover { background: #eef2ff; }
+        .game-info { font-size: 13px; line-height: 1.6; color: #444; }
+        .tag { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+        .tag-wait { background: #fef3c7; color: #92400e; }
+        .tag-progress { background: #dbeafe; color: #1e40af; }
+        .tag-done { background: #dcfce7; color: #166534; }
+        #user-info { font-weight: 600; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<div id="auth-panel" class="card">
+    <h1>Вход</h1>
+    <div class="row">
+        <input id="login" placeholder="login" autocomplete="username">
+        <input id="password" type="password" placeholder="password" autocomplete="current-password">
+    </div>
+    <div class="row" style="margin-top:8px">
+        <button onclick="doRegister()">Зарегистрироваться</button>
+        <button onclick="doLogin()">Войти</button>
+    </div>
+    <div id="auth-msg" class="msg"></div>
+</div>
+
+<div id="app" class="hidden">
+
+    <div class="card">
+        <div class="row" style="justify-content:space-between">
+            <div id="user-info"></div>
+            <button class="secondary" onclick="doLogout()">Выйти</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Создать игру</h3>
+        <div class="row">
+            <select id="mode">
+                <option value="TWO_PLAYERS">Два игрока</option>
+            </select>
+            <button onclick="createGame()">Создать</button>
+        </div>
+        <div class="msg" id="create-msg"></div>
+    </div>
+
+    <div class="card">
+        <h3>Все игры</h3>
+        <div class="row">
+            <button class="secondary" onclick="loadAll()">Обновить</button>
+            <span class="msg" style="margin:0">Игры со статусом «ждёт игрока» можно открыть и присоединиться.</span>
+        </div>
+        <div id="games-list" class="msg">—</div>
+    </div>
+
+    <div class="card">
+        <h3>Игра</h3>
+        <div id="game-view" class="msg">Игра не выбрана</div>
+    </div>
+
+</div>
+
+<script>
+    // -------- state --------
+    let auth = null;         // "Basic ..." для заголовка Authorization
+    let currentUser = null;
+    let currentGame = null;
+
+    // -------- helpers --------
+    const $ = id => document.getElementById(id);
+    const show = (id, v) => $(id).classList.toggle('hidden', !v);
+    const short = id => id ? id.slice(0, 8) + '…' : '—';
+
+    async function api(path, opts = {}) {
+        opts.headers = opts.headers || {};
+        if (auth) opts.headers['Authorization'] = auth;
+        if (opts.body && typeof opts.body !== 'string') {
+            opts.headers['Content-Type'] = 'application/json';
+            opts.body = JSON.stringify(opts.body);
+        }
+        const res = await fetch(path, opts);
+        const text = await res.text();
+        let data = null;
+        try { data = text ? JSON.parse(text) : null; } catch { data = text; }
+        if (!res.ok) {
+            const msg = (data && (data.message || data.error)) || (res.status + ' ' + res.statusText);
+            throw new Error(msg);
+        }
+        return data;
+    }
+
+    function statusTag(s) {
+        if (s === 'WAITING_FOR_PLAYER' || s === 'WAITING') return `<span class="tag tag-wait">${s}</span>`;
+        if (s === 'IN_PROGRESS') return `<span class="tag tag-progress">${s}</span>`;
+        return `<span class="tag tag-done">${s}</span>`;
+    }
+
+    // -------- auth --------
+    async function doRegister() {
+        const login = $('login').value.trim();
+        const password = $('password').value;
+        $('auth-msg').textContent = '';
+        try {
+            const res = await api('/tictactoe/auth/register', {
+                method: 'POST',
+                body: { login, password }
+            });
+            $('auth-msg').textContent = res.message;
+        } catch (e) { $('auth-msg').textContent = 'Ошибка: ' + e.message; }
+    }
+
+    async function doLogin() {
+        const login = $('login').value.trim();
+        const password = $('password').value;
+        auth = 'Basic ' + btoa(login + ':' + password);
+        try {
+            currentUser = await api('/tictactoe/auth/login', { method: 'POST' });
+            $('auth-msg').textContent = '';
+            $('user-info').textContent = 'Вы: ' + currentUser.login + ' (' + short(currentUser.id) + ')';
+            show('auth-panel', false);
+            show('app', true);
+            await loadAll();
+        } catch (e) {
+            auth = null;
+            $('auth-msg').textContent = 'Ошибка входа: ' + e.message;
+        }
+    }
+
+    function doLogout() {
+        auth = null; currentUser = null; currentGame = null;
+        show('app', false); show('auth-panel', true);
+        $('game-view').textContent = 'Игра не выбрана';
+        $('games-list').textContent = '—';
+    }
+
+    // -------- games --------
+    async function createGame() {
+        const mode = $('mode').value;
+        $('create-msg').textContent = '';
+        try {
+            currentGame = await api('/tictactoe/game', { method: 'POST', body: { mode } });
+            renderGame();
+            $('create-msg').textContent = 'Игра создана: ' + currentGame.id;
+            await loadAll();
+        } catch (e) { $('create-msg').textContent = 'Ошибка: ' + e.message; }
+    }
+
+    async function loadAll() {
+        const box = $('games-list');
+        try {
+            const list = await api('/tictactoe/game/full');
+            if (!list.length) { box.textContent = 'Игр нет'; return; }
+            box.innerHTML = '';
+            list.forEach(g => {
+                const row = document.createElement('div');
+                row.className = 'game-item';
+
+                const left = document.createElement('div');
+                left.innerHTML =
+                    `<span class="mono">${short(g.id)}</span> ${statusTag(g.status)} ` +
+                    `| X: <span class="mono">${short(g.playerX)}</span> ` +
+                    `| O: <span class="mono">${short(g.playerO)}</span>`;
+
+                const actions = document.createElement('div');
+                actions.className = 'actions';
+
+                const openBtn = document.createElement('button');
+                openBtn.className = 'secondary';
+                openBtn.textContent = 'Открыть';
+                openBtn.onclick = () => openGame(g.id);
+                actions.appendChild(openBtn);
+
+                // Присоединиться: игра ждёт игрока, playerO пуст, и это не наша игра
+                const canJoin = (g.status === 'WAITING_FOR_PLAYER' || g.status === 'WAITING')
+                    && !g.playerO
+                    && g.playerX !== currentUser.id;
+                if (canJoin) {
+                    const joinBtn = document.createElement('button');
+                    joinBtn.textContent = 'Присоединиться';
+                    joinBtn.onclick = () => joinGame(g.id);
+                    actions.appendChild(joinBtn);
+                }
+
+                row.appendChild(left);
+                row.appendChild(actions);
+                box.appendChild(row);
+            });
+        } catch (e) { box.textContent = 'Ошибка: ' + e.message; }
+    }
+
+    async function joinGame(id) {
+        try {
+            currentGame = await api('/tictactoe/game/' + id + '/join', { method: 'POST' });
+            renderGame();
+            await loadAll();
+        } catch (e) { alert('Не удалось присоединиться: ' + e.message); }
+    }
+
+    async function openGame(id) {
+        try {
+            currentGame = await api('/tictactoe/game/' + id);
+            renderGame();
+        } catch (e) { alert('Не удалось открыть игру: ' + e.message); }
+    }
+
+    // -------- render --------
+    function renderGame() {
+        const box = $('game-view');
+        box.innerHTML = '';
+        if (!currentGame) { box.textContent = 'Игра не выбрана'; return; }
+
+        const g = currentGame;
+        const info = document.createElement('div');
+        info.className = 'game-info';
+        info.innerHTML =
+            `<b>ID:</b> <span class="mono">${g.id}</span><br>` +
+            `<b>Статус:</b> ${statusTag(g.status)}<br>` +
+            `<b>Ход:</b> ${g.currentPlayer}<br>` +
+            `<b>X:</b> <span class="mono">${g.playerX || '—'}</span><br>` +
+            `<b>O:</b> <span class="mono">${g.playerO || '—'}</span>`;
+        box.appendChild(info);
+
+        // кнопка "Присоединиться", если игра ждёт и это не наша игра
+        const canJoin = (g.status === 'WAITING_FOR_PLAYER' || g.status === 'WAITING')
+            && !g.playerO
+            && g.playerX !== (currentUser && currentUser.id);
+        if (canJoin) {
+            const b = document.createElement('button');
+            b.textContent = 'Присоединиться к игре';
+            b.style.marginTop = '8px';
+            b.onclick = () => joinGame(g.id);
+            box.appendChild(b);
+        }
+
+        const grid = document.createElement('div');
+        grid.className = 'grid';
+        const playable = g.status === 'IN_PROGRESS';
+        (g.matrix || []).forEach((row, y) => {
+            (row || []).forEach((cell, x) => {
+                const c = document.createElement('div');
+                c.className = 'cell';
+                c.textContent = cell === 0 ? '' : (cell === 1 ? 'X' : 'O');
+                if (cell !== 0 || !playable) c.classList.add('filled');
+                c.onclick = () => { if (cell === 0 && playable) makeMove(x, y); };
+                grid.appendChild(c);
+            });
+        });
+        box.appendChild(grid);
+    }
+
+    async function makeMove(x, y) {
+        if (!currentGame) return;
+
+        const cp = currentGame.currentPlayer;
+        const isO = (cp === 'O' || cp === -1 || cp === 2);   // O в любом представлении
+        const value = isO ? -1 : 1;                          // 0 = пусто, 1 = X, -1 = O
+
+        try {
+            currentGame = await api('/tictactoe/game/move/' + currentGame.id, {
+                method: 'POST',
+                body: { x, y, value }
+            });
+            renderGame();
+        } catch (e) {
+            alert('Ход не принят: ' + e.message);
+        }
+    }
+</script>
+</body>
+</html>
