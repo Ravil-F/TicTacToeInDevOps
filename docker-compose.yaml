@@ -1,0 +1,30 @@
+services:
+  # контейнер для БД
+  db:
+      image: postgres:16-alpine  # готовый официальный образ с docker hub, Dockerfile не нужен
+      environment: # переменные окружения для инициализации базы
+        POSTGRES_DB: tictactoe_db
+        POSTGRES_USER: postgres
+        POSTGRES_PASSWORD: postgres12
+      volumes: # Данные базы будут сохраняться в именованный том postgres_data, поэтому при перезапуске контейнера ваши таблицы и данные не пропадут.
+        - postgres_data:/var/lib/postgresql/data
+      healthcheck:
+        test: ["CMD-SHELL", "pg_isready -U postgres -d tictactoe_db"]
+        interval: 5s
+        timeout: 5s
+        retries: 5
+
+  backend:
+    build: ./TicTacToe
+    ports:
+      - "8080:8080" # проброс порта хост:контейнер
+    environment: # Передача настроек подключения к базе в Spring Boot
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/tictactoe_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres12
+    depends_on: #Зависимость. Бэкенд не запустится, пока база данных не пройдёт healthcheck и не получит статус healthy
+      db:
+        condition: service_healthy
+
+volumes: #Объявление тома на глобальном уровне.
+  postgres_data:

@@ -16,13 +16,17 @@ FROM    eclipse-temurin:21-alpine AS build_jdk
 WORKDIR /app
 
 # JAR файлы, при сборке Gradle, лежат в build/libs/
-COPY --from=build /app/build/libs/*jar app.jar
+COPY --from=build_gradle /app/build/libs/*jar app.jar
 
 # Создаем непривилегированного пользователя (для безопасности)
 RUN addgroup -S spring && adduser -S spring -G spring
+# переключение на пользователя spring
 USER spring:spring
 
 # Порт, на котором слушает Spring Boot
+#EXPOSE — это как вывеска на магазине.
+#Она говорит, что магазин работает по такому-то адресу.
+#Но чтобы покупатели могли войти, нужно ещё открыть дверь — это -p 8080:8080
 EXPOSE 8080
 
 ENTRYPOINT ["java", "-jar", "app.jar"]
