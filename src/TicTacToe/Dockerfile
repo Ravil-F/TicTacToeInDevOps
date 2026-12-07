@@ -9,7 +9,7 @@ COPY build.gradle* setting.gradle* ./
 COPY src ./src
 
 # Собираем приложения, без тестов - для скорости, без демона - чтобы не висел процесс
-RUN gradle build_gradle -x test --no-daemon
+RUN gradle build -x test --no-daemon
 
 # 2 этап: Запуск
 FROM    eclipse-temurin:21-alpine AS build_jdk
